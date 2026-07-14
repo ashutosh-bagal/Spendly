@@ -17,7 +17,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <a href="{{ url_for('landing') }}" class="btn-secondary">See how it works</a>
+            <a href="#" id="seeHowBtn" class="btn-secondary">See how it works</a>
         </div>
     </div>
     <div class="hero-visual">
@@ -96,4 +96,42 @@
     </div>
 </section>
 
+<div id="videoModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <iframe id="videoFrame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const modal = document.getElementById('videoModal');
+    const closeBtn = document.getElementById('closeModal');
+    const seeHowBtn = document.getElementById('seeHowBtn');
+    const videoFrame = document.getElementById('videoFrame');
+
+    seeHowBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        modal.style.display = 'flex';
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    function closeModal() {
+        modal.style.display = 'none';
+        videoFrame.src = videoFrame.src;
+    }
+</script>
 {% endblock %}
